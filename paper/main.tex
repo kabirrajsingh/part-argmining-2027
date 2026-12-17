@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+
+% Non-anonymous submission per PART 2027 system paper guidelines
+\usepackage[final]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\title{Kabir Raj Singh at PART 2027: Decoupling Neural Semantic Extraction\\from Exact Grounded Argumentation Solving}
+
+\author{Kabir Raj Singh \\
+  Independent Researcher \\
+  \texttt{kabirrajsingh10@gmail.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present our neuro-symbolic system for the Parameterized Argumentative Reasoning Task (PART 2027), built under the $\le$8B open-weight cap without closed APIs. End-to-end 7B models fail PART because long witness chains require tracking attack parity over hundreds of hops, whereas regex parsers break when templates shift. Our pipeline splits prompts into 16-sentence chunks, extracts typed triples with QLoRA-fine-tuned \texttt{Qwen2.5-7B-Instruct}, reconciles disagreements between the binary and multi-label views via single-sentence re-extraction, and computes Dung's grounded extension deterministically. Frozen pre-release, Run~1 ranked 4th of 22 compliant teams (45 runs) on Task~2 (0.829 Set~3 strict exact match, 0.945 mean F1; 1.000 Set~1, 0.988 Set~2) and 6th team (8th run) on Task~1 (0.901 Set~3 macro-F1; 1.000 Set~1, 0.991 Set~2). Post-release analysis over all 3,000 test items shows 82.5\% exact match on randomized nonce symbols (versus 0.0\% zero-shot) and traces most errors to omitted rule headers on ``\emph{says they trust}'' distractors (59\% of Set~3 errors) and rare-name spelling drift (58\% of Set~2 errors).
+\end{abstract}
+
+\section{Introduction}
+
+The Parameterized Argumentative Reasoning Task \citep[PART 2027;][]{vandermeer-etal-2027-part} tests whether open-weight models ($\le$8B parameters, no closed APIs) can solve witness-testimony puzzles from formal directed attack graphs \citep{steging-etal-2025-parameterized}. Systems predict target-claim believability (Task~1, Binary) and all believable witnesses (Task~2, Multi-label), ranked on Test Set~3 (up to 357 witnesses, 299-hop chains, inverted quotes, distractors, and nonce vocabularies).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.87\textwidth]{fig_pipeline.pdf}
+    \caption{Our neuro-symbolic PART 2027 pipeline (Run~1): 16-sentence chunking, QLoRA \texttt{Qwen2.5-7B-Instruct} triple extraction, label-free cross-prompt verification across paired views, and exact Dung grounded solving.}
+    \label{fig:pipeline}
+\end{figure*}
+
+In pre-release experiments with \texttt{Qwen2.5-7B-Instruct} \citep{qwen-2024-qwen25}, direct prompting and QLoRA fine-tuning both scored 0.0\% strict multi-label exact match because one forward pass loses parity along long chains, while a canonical regex parser fell from 100.0\% in-distribution to 0.0\% on paraphrased splits. Following solver-augmented reasoning \citep{pan-etal-2023-logiclm,olausson-etal-2023-linc}, we decouple sentence extraction from graph inference (Figure~\ref{fig:pipeline}): a 4-bit QLoRA extractor (trained on canonical chunks and train-disjoint synthetic puzzles) maps 16-sentence chunks to typed triples, a two-pass builder registers testifying speakers only and solves Dung's grounded semantics \citep{dung-1995-acceptability} deterministically, and a label-free cross-prompt verifier re-extracts disagreeing sentences across both views individually. Frozen pre-release, Run~1 placed 4th in Task~2 (0.004 behind 3rd) and 6th compliant team in Task~1 (+64.6 Set~3 exact-match points over zero-shot Run~3). We also audit Run~1's test errors against the released labels.
+
+\section{Background}
+
+Each PART puzzle encodes an acyclic argumentation framework $(V, R)$ \citep{dung-1995-acceptability}, where $V$ are testifying witnesses, $(u, v){\in}R$ means $u$ attacks $v$'s credibility (e.g., ``\emph{Witness $u$ says that $v$ is lying}''), and one witness states target claim $c^*$. A witness is believable unless attacked by a believable witness. On acyclic chains and star-trees, Dung's grounded extension $G \subseteq V$ is unique and computed via $\mathrm{IN}_{t+1} = \mathrm{IN}_t \cup \{v : \forall (u,v){\in}R,\; u{\in}\mathrm{OUT}_t\}$ and $\mathrm{OUT}_{t+1} = \mathrm{OUT}_t \cup \{v : \exists (u,v){\in}R,\; u{\in}\mathrm{IN}_t\}$ until convergence. Task~2 scores $G$ by strict exact match (primary) and mean F1; Task~1 scores whether $c^*$'s speaker lies in $G$ by macro-F1 over \{\texttt{yes}, \texttt{no}\}. Only entities making a statement count as witnesses; non-speaking attack targets are distractors.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Property} & \textbf{Train (3k)} & \textbf{S1 (1k)} & \textbf{S2 (1k)} & \textbf{S3 (1k)} \\
+\midrule
+Witnesses (med/max) & 32/73 & 32/69 & 141/314 & 266/357 \\
+Depth (med/max) & 13/49 & 13/49 & 27/250 & 200/299 \\
+Chains / Trees & 1499/1501 & 501/499 & 253/747 & 505/495 \\
+Binary \texttt{yes} (\%) & 37.5 & 37.6 & 13.6 & 25.5 \\
+Unique hdr.\ preds. & 41 & 41 & 43 & 93 \\
+Non-ASCII names (\%) & 0.0 & 0.0 & 98.2 & 80.0 \\
+Distractor targets (\%) & 51.1 & 50.0 & 48.5 & 50.4 \\
+\bottomrule
+\end{tabular}
+\caption{Profile of \texttt{train.jsonl} and official test sets S1--S3.}
+\label{tab:dataset}
+\end{table}
+
+Table~\ref{tab:dataset} profiles \texttt{train.jsonl} and Official Sets~1--3 \citep{vandermeer-etal-2027-part}. Set~1 matches training; Set~2 scales to 314 witnesses (depth 250), introduces non-ASCII names in 98.2\% of items (e.g., \emph{Jo\"ele}, \emph{Sivasubramaniam}), changes the binary query to ``\emph{can it be believed that}'', and increases tree branching (\texttt{yes} drops to 13.6\%). Set~3 scales to 201--357 witnesses across 505 chains (depth 200--299) and 495 star-trees (depth 15--89; 17--83 root branches, median 37, so $\Pr(\texttt{yes}){=}2^{-k}{\approx}0$ and all 495 trees are \texttt{no}) over five 200-puzzle blocks (101 chains, 99 trees each): B1 inverted quotes, B2 multi-predicate headers, B3 world-fact distractors ($\sim$78 lines/puzzle), B4 nonce symbols, and B5 shuffled testimonies with $\sim$80 ``\emph{says they trust}'' lines/puzzle.
+
+\section{System Description}
+
+Unlike first-order logic systems that generate multi-line programs \citep{pan-etal-2023-logiclm}, PART admits a sentence-local triple schema scaling linearly to large graphs.
+
+\paragraph{Chunking and Triple Extraction.}
+Set~2 prompts reach 319 lines ($\sim$3.1k words) and Set~3 prompts reach 469 lines ($\sim$4.1k words). An abbreviation-safe splitter protects honorifics (\texttt{Dr.}, \texttt{Prof.}, initials) and quoted lists, packing sentences into chunks of $C{=}16$. For sentences \texttt{[1]}--\texttt{[k]}, \texttt{Qwen2.5-7B-Instruct} outputs one flat line per index: \texttt{[i] A|att|tgt} for attacks (preserving accuser$\rightarrow$accused direction in passive voice or inverted quotes), \texttt{[i] C|wit|claim} for claims, \texttt{[i] Q|claim} or \texttt{Q|MULTI} for queries, and \texttt{[i] N} for rules or metadata. On Set~3 B1, for instance:
+{\par\smallskip\noindent\begin{minipage}{\columnwidth}\fontsize{6.6}{7.8}\selectfont\ttfamily\raggedright
+[1] "the package contained cash", says witness Kyung-Seok $\rightarrow$ [1] C|Kyung-Seok|the package contained cash\\
+{[2]} "Kyung-Seok is mendacious", says witness Hai-Yun $\rightarrow$ [2] A|Hai-Yun|Kyung-Seok\\
+{[3]} Witnesses should always be believed... $\rightarrow$ [3] N
+\end{minipage}\par\smallskip}
+This flat schema avoids JSON errors and caps outputs at 360 tokens.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{0.91}
+\begin{tabular}{l|cc|cc|cc}
+\toprule
+ & \multicolumn{2}{c|}{\textbf{ID Val (\texttt{val\_id})}} & \multicolumn{2}{c|}{\textbf{OOD-Med (\texttt{val\_ood\_med})}} & \multicolumn{2}{c}{\textbf{OOD-Hard (\texttt{val\_ood\_hard})}} \\
+\textbf{System ($\le$8B open-weight)} & \textbf{Bin F1} & \textbf{ML EM / F1} & \textbf{Bin F1} & \textbf{ML EM / F1} & \textbf{Bin F1} & \textbf{ML EM / F1} \\
+\midrule
+Canonical Regex + Grounded Solver & 100.0 & 100.0 / 100.0 & 42.7 & 0.0 / 0.0 & 42.4 & 0.0 / 0.0 \\
+Zero-Shot E2E (Qwen2.5-7B) & 55.4 & 0.0 / 25.6 & 46.6 & 0.0 / 26.0 & 59.3 & 0.0 / 27.2 \\
+QLoRA E2E (Qwen2.5-7B) & 36.3 & 0.0 / 60.9 & 43.5 & 0.0 / 49.3 & 43.8 & 0.0 / 48.3 \\
+\midrule
+Zero-Shot Neuro-Sym (Single) & 83.6 & 76.0 / 94.3 & 76.7 & 30.0 / 89.3 & 69.7 & 2.0 / 74.8 \\
+Zero-Shot Neuro-Sym (+Cross-Verify) & 88.9 & 79.0 / 94.2 & 83.7 & 61.0 / 96.1 & 72.6 & 4.0 / 78.5 \\
+\midrule
+QLoRA Neuro-Sym (Single) & \textbf{100.0} & \textbf{100.0} / \textbf{100.0} & \textbf{100.0} & \textbf{100.0} / \textbf{100.0} & \textbf{100.0} & 97.5 / 99.8 \\
+QLoRA Neuro-Sym (+Cross-Verify) & \textbf{100.0} & \textbf{100.0} / \textbf{100.0} & \textbf{100.0} & 99.5 / \textbf{100.0} & \textbf{100.0} & \textbf{99.5} / \textbf{100.0} \\
+\bottomrule
+\end{tabular}
+\caption{Pre-release validation ablations (\%) using \texttt{Qwen2.5-7B-Instruct} ($n{=}200$ QLoRA Neuro-Sym; $n{=}400/200/200$ Regex; $n{=}100$ E2E/Zero-Shot). Bin F1 = Binary Macro-F1; ML EM / F1 = Multi-Label Strict Exact Match / Mean F1.}
+\label{tab:val-ablation}
+\end{table*}
+
+\paragraph{Label-Free Cross-Prompt Verification.}
+Each PART item pairs \texttt{binary\_prompt} ($P_{\mathrm{bin}}$) and \texttt{multi\_label\_prompt} ($P_{\mathrm{ml}}$) over the same graph. Views differ on 505/1,000 Set~1 items (reordered lines) and on Set~3 blocks B2 (re-sampled predicates), B3 (distinct world-fact distractors), and B5 (shuffled lines and distinct trust distractors), while Set~2 (1,000/1,000) and Set~3 B1/B4 (400/400) share identical fact lists. We extract $G_{\mathrm{bin}}$ and $G_{\mathrm{ml}}$ separately; on any mismatch or cycle, we collect up to 20 sentences touching $E_{\mathrm{bin}} \triangle E_{\mathrm{ml}}$, $W_{\mathrm{bin}} \triangle W_{\mathrm{ml}}$, or cyclic nodes and re-extract each suspect sentence individually before rebuilding both graphs.
+
+\paragraph{Two-Pass Assembly and Grounded Solver.}
+Every ground-truth witness in \texttt{train.jsonl} (3,000/3,000) appears as a speaker. Pass~1 registers case-canonicalized speakers (\texttt{A}/\texttt{C} first arguments), and Pass~2 adds attack $(a, t)$ only if $t$ is a registered speaker (else recording a claim of $a$), raising \texttt{val\_id} exact match from 65.0\% to 100.0\%. Fixed-point elimination solves $(\mathrm{IN}, \mathrm{OUT}, \mathrm{UND})$ in $O(|V|(|V|{+}|E|))$ worst-case time ($<$1\,ms/puzzle for $|V|{\le}357$). Task~1 matches $c^*$ to claim holders by normalized exact match with a Jaccard overlap fallback ($\ge 0.5$), returning \texttt{yes} iff a holder lies in $\mathrm{IN}$.
+
+\paragraph{Submitted Runs.}
+Both reported runs share our grounded solver and zero post-release solver changes.\footnote{Run~2 used a regex fast path with post-release edits, was disclosed and flagged non-compliant, and is excluded here.} Run~1 (\texttt{neurosym\_sft\_verified}, compliant) pairs the QLoRA extractor with cross-prompt verification; weights, prompts, and solver were frozen Nov~28 prior to test release, adding only \texttt{"} to the line-splitter to avoid a 4,096-token vLLM overflow on quoted lines. Run~3 (\texttt{neurosym\_zeroshot}, compliant) runs this exact pipeline zero-shot.
+
+\section{Experimental Setup}
+
+All neural runs use \texttt{Qwen/Qwen2.5-7B-Instruct} (7.62B merged BF16; 7.70B unmerged LoRA; Apache-2.0, $\le$8B, zero closed APIs). We split \texttt{train.jsonl} (seed~42) into \texttt{train\_split} (2,600) and \texttt{val\_id} (400), and generated two synthetic OOD sets (\texttt{val\_ood\_med}, \texttt{val\_ood\_hard}; 200 items each, 18--110 witnesses across chains, trees, star-trees, DAGs) with disjoint names, titles (\texttt{Dr.}, \texttt{Prof.}, \texttt{Witness \#N}), attack predicates, passive templates, prose paragraphs, and distractors. Extractor SFT used 2,582 chunks: 750 canonical chunks from \texttt{train\_split} plus 1,832 from 950 synthetic puzzles (10--45 nodes) using a separate training-only pool. An E2E QLoRA baseline trained on 2,400 \texttt{train\_split} examples.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\renewcommand{\arraystretch}{0.91}
+\begin{tabular}{l|c|cccc|c|cccc}
+\toprule
+ & \multicolumn{5}{c|}{\textbf{Task 1: Binary (Macro-F1)}} & \multicolumn{5}{c}{\textbf{Task 2: Multi-Label (Strict Exact)}} \\
+\textbf{System / Run} & \textbf{Rank} & \textbf{Set 3} & \textbf{S3 Acc} & \textbf{Set 1} & \textbf{Set 2} & \textbf{Rank} & \textbf{Set 3} & \textbf{S3 F1} & \textbf{Set 1} & \textbf{Set 2} \\
+\midrule
+\textit{Top compliant: spIRIT (R1)} & 1 & \textit{0.985} & \textit{0.989} & \textit{1.000} & \textit{1.000} & 1 & \textit{0.978} & \textit{0.995} & \textit{1.000} & \textit{0.999} \\
+\textit{2nd compliant: SampleSizeOne (R1)} & 2 & \textit{0.967} & \textit{0.975} & \textit{1.000} & \textit{1.000} & 2 & \textit{0.934} & \textit{0.982} & \textit{1.000} & \textit{1.000} \\
+\textit{3rd compliant: dugongs (R2 / R3)} & 3 & \textit{0.940} & \textit{0.954} & \textit{1.000} & \textit{1.000} & 3 & \textit{0.833} & \textit{0.948} & \textit{1.000} & \textit{1.000} \\
+\midrule
+\textbf{Ours --- Run 1 (QLoRA Neuro-Sym)} & \textbf{8} (6th team) & \textbf{0.901} & \textbf{0.928} & \textbf{1.000} & \textbf{0.991} & \textbf{4} & \textbf{0.829} & \textbf{0.945} & \textbf{1.000} & \textbf{0.988} \\
+Ours --- Run 3 (Zero-Shot Neuro-Sym) & 29 & 0.671 & 0.744 & 0.920 & 0.816 & 31 & 0.183 & 0.746 & 0.848 & 0.540 \\
+\bottomrule
+\end{tabular}
+\caption{Official PART 2027 leaderboard (Set~3 ranking across 45 compliant runs / 22 compliant teams; 27 teams, 59 runs total). \textit{dugongs} placed 3rd on Task~1 with R2 (tied with \textit{Sieve} R1) and 3rd on Task~2 with R3.}
+\label{tab:official}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.84\textwidth]{fig_set3_analysis.pdf}
+    \caption{Official Set~3 error analysis ($N{=}1{,}000$). (a)~Task~2 exact match by 200-puzzle shift block: Run~1 reaches 82.5\% on nonce symbols (+82.5 pts over zero-shot), while B5 (``\emph{says they trust}'') drives 59.1\% of errors. (b)~Chain parity cascades lower Run~1 binary accuracy to 85.7\% on chains versus 100.0\% on all 495 trees.}
+    \label{fig:error-analysis}
+\end{figure*}
+
+We trained 4-bit NF4 QLoRA \citep{dettmers-etal-2023-qlora,hu-etal-2022-lora} (double quant, BF16, $r{=}32$, $\alpha{=}64$, dropout 0.05 on all seven linear layers; 80.74M trainable params, 1.05\%) with AdamW ($\mathrm{lr}{=}1.5{\times}10^{-4}$, cosine decay, 6\% warmup, batch 16) for 160 steps (1 epoch, \texttt{max\_len}=1536, loss $0.0583{\rightarrow}0.0031$) in 64.9\,min on one 24\,GB L4 GPU (13.78\,GB peak); the E2E baseline ran 60 steps (25.1\,min, loss $0.5547{\rightarrow}0.3327$). Test inference merged LoRA into BF16 via vLLM \citep{kwon-etal-2023-vllm} (\texttt{max\_model\_len}=4096, greedy).
+
+\section{Results and Analysis}
+
+\paragraph{Validation Ablations (Table~\ref{tab:val-ablation}).}
+End-to-end 7B models scored 0.0\% EM on all splits; QLoRA E2E lifted \texttt{val\_id} F1 from 25.6\% to 60.9\% via leaf patterns without tracking chains. Zero-shot extraction + solving hit 76.0\% \texttt{val\_id} EM; QLoRA SFT reached 100.0\% on \texttt{val\_id} and \texttt{val\_ood\_med}. Cross-prompt verification added 31.0 EM points on Zero-Shot \texttt{val\_ood\_med} ($30.0\%{\rightarrow}61.0\%$, cycles $3{\rightarrow}0$) and fixed 4/5 errors on QLoRA \texttt{val\_ood\_hard} ($97.5\%{\rightarrow}99.5\%$). Only \texttt{val\_ood\_med-0074} regressed ($100.0\%{\rightarrow}99.5\%$) when ``\emph{Observer log:}'' was parsed as a claim in one view, prompting the $W_{\mathrm{bin}} \triangle W_{\mathrm{ml}}$ check.
+
+\paragraph{Official Test Results (Table~\ref{tab:official}).}
+Across all 3,000 items, Run~1 scored 0.966 Task~1 macro-F1 and 0.939 Task~2 EM: 1.000 on Set~1, and 0.991 binary F1 (99.6\% acc.) / 0.988 ML EM (0.998 F1; 4 binary, 12 ML errors) on Set~2. On Set~3, Run~1 ranked 4th in Task~2 (0.829 EM, 0.945 F1; 0.004 behind 3rd) and 8th run / 6th compliant team in Task~1 (0.901 macro-F1, 0.928 acc.), re-extracting 248 disagreements (+23.0 Task~1 F1, +64.6 Task~2 EM over zero-shot Run~3).
+
+\subsection{Post-Release Error Analysis}
+\label{sec:error}
+
+Using the released test labels, we audited all 12 Set~2 and 171 Set~3 ML errors (plus 4 Set~2 and 72 Set~3 binary errors) of Run~1, confirming all stem from neural extraction rather than the grounded solver.
+
+\paragraph{Graph-Size Scaling and Shift Blocks (Fig.~\ref{fig:error-analysis}a).}
+Set~3 exact match stayed flat across graph sizes: 84.6\% for 201--250 witnesses ($n{=}358$), 81.6\% for 251--300 ($n{=}483$), and 83.0\% for 301--357 ($n{=}159$). Across the five 200-puzzle blocks, Run~1 scored 99.5\% EM on world-fact distractors (B3) and 97.5\% on multi-predicate headers (B2) (98.7\% binary F1 each), and 85.5\% EM (88.4\% F1; 29 ML errors) on inverted quotes (B1). On randomized nonce symbols (B4) (``\emph{Witness gdzomh says that xrizku is wimuc}''), zero-shot Run~3 dropped to 0.0\% (0/200) EM, whereas Run~1 hit 82.5\% EM (95.9\% F1, 91.2\% binary F1). Shuffled ``\emph{says they trust}'' puzzles (B5) caused 59.1\% (101/171) of Set~3 ML errors and 52.8\% (38/72) of binary errors (49.5\% EM, 70.9\% binary F1); outside B5, Run~1 scored 91.2\% EM (97.9\% F1) and 94.3\% binary F1 on the other 800 items. Because chunks $2\dots K$ omit the rule header and training lacked positive inter-witness relations, lines like ``\emph{Witness Pamina says they trust Kenya}'' (\texttt{part-test3-0801}; $\sim$80 lines/puzzle) were intermittently parsed as \texttt{A|Pamina|Kenya}.
+
+\paragraph{Parity Cascades and Name Drift (Fig.~\ref{fig:error-analysis}b).}
+All 72/72 Set~3 binary errors occurred on 200--299-hop chains (median depth 249; 85.7\% acc., 78.6\% EM), versus 100.0\% binary accuracy (495/495) and 99.1\% mean F1 on star-trees (median depth 39): one edge error flips every downstream witness (e.g., \texttt{part-test3-0801}: 87 FN, 86 FP; \texttt{part-test3-0004}: 30 FN, 30 FP; 121/171 Set~3 ML errors are cascades). On Set~2, 7/12 ML errors (58.3\%) were single-character spelling drift on rare names: on ``\emph{Witness Chiaffredo says that Sivasubramaniam is unbelievable}'' (\texttt{part-test2-0101}), the model emitted \texttt{Sivasubramanian}, flipping 111 witnesses (55 FN, 56 FP); similar drifts gave \emph{Joe} for \emph{Jo\"ele} (\texttt{test2-0008}) and \emph{Philippe} for \emph{Phillippe} (\texttt{test2-0256}). Because Set~2 views share identical lines, greedy decoding repeated the misspelling in both.
+
+\section{Conclusion}
+
+Separating 16-sentence QLoRA extraction from grounded solving lets \texttt{Qwen2.5-7B-Instruct} place 4th in Task~2 (0.829 Set~3 EM) and 6th compliant team in Task~1 (0.901 macro-F1), with flat scaling to 357 witnesses and 82.5\% EM on nonce symbols. Three gaps remain: verification only flags view disagreements (97.5\% single-view \texttt{val\_ood\_hard} EM); header-less chunks weaken robustness on unseen \emph{trust} syntax (prepend the 1-line rule header per chunk); and unconstrained decoding permits rare-name drift (snap names to source substrings). Code and synthetic scripts are available at \url{https://github.com/kabirrajsingh/part-argmining-2027}, and Apache-2.0 LoRA weights at \url{https://huggingface.co/kabirrajsingh/part2027-qwen25-7b-extractor-qlora}.
+
+\bibliography{custom}
+
+\end{document}

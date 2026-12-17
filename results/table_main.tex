@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l|cc|cc|cc}
+\toprule
+ & \multicolumn{2}{c|}{\textbf{ID Val (Test-1 style)}} & \multicolumn{2}{c|}{\textbf{OOD-Med (Test-2 style)}} & \multicolumn{2}{c}{\textbf{OOD-Hard (Test-3 style)}} \\
+\textbf{System ($\le$8B open-weight)} & \textbf{Bin F1} & \textbf{ML EM / F1} & \textbf{Bin F1} & \textbf{ML EM / F1} & \textbf{Bin F1} & \textbf{ML EM / F1} \\
+\midrule
+Regex + Grounded Solver & 100.0 & 100.0 / 100.0 & 42.7 & 0.0 / 0.0 & 42.4 & 0.0 / 0.0 \\
+Zero-Shot E2E (Qwen2.5-7B) & 55.4 & 0.0 / 25.6 & 46.6 & 0.0 / 26.0 & 59.3 & 0.0 / 27.2 \\
+QLoRA E2E (Qwen2.5-7B) & 36.3 & 0.0 / 60.9 & 43.5 & 0.0 / 49.3 & 43.8 & 0.0 / 48.3 \\
+\midrule
+Zero-Shot Neuro-Sym (Single) & 83.6 & 76.0 / 94.3 & 76.7 & 30.0 / 89.3 & 69.7 & 2.0 / 74.8 \\
+Zero-Shot Neuro-Sym (+Cross-Verify) & 88.9 & 79.0 / 94.2 & 83.7 & 61.0 / 96.1 & 72.6 & 4.0 / 78.5 \\
+\midrule
+QLoRA Neuro-Sym (Single) & 100.0 & 100.0 / 100.0 & 100.0 & 100.0 / 100.0 & 100.0 & 97.5 / 99.8 \\
+QLoRA Neuro-Sym (+Cross-Verify) & \textbf{100.0} & \textbf{100.0} / 100.0 & \textbf{100.0} & \textbf{99.5} / 100.0 & \textbf{100.0} & \textbf{99.5} / 100.0 \\
+\bottomrule
+\end{tabular}
+\caption{Benchmark results on PART validation splits using only open-weight $\le$8B models (\texttt{Qwen2.5-7B-Instruct}). Bin F1 = Binary Macro-F1; ML EM / F1 = Multi-Label Strict Exact-Match / Mean F1 (\%).}
+\label{tab:part-main}
+\end{table*}

@@ -1,0 +1,13 @@
+{
+  "binary_macro_f1": 1.0,
+  "binary_acc": 1.0,
+  "binary_f1_yes": 1.0,
+  "binary_f1_no": 1.0,
+  "n_binary": 200,
+  "multilabel_exact": 1.0,
+  "multilabel_f1": 1.0,
+  "n_multilabel": 200,
+  "stats": {
+    "agreed": 200
+  }
+}

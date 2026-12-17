@@ -1,0 +1,16 @@
+{
+  "binary_macro_f1": 0.8370611761220559,
+  "binary_acc": 0.89,
+  "binary_f1_yes": 0.7441860465116279,
+  "binary_f1_no": 0.929936305732484,
+  "n_binary": 100,
+  "multilabel_exact": 0.61,
+  "multilabel_f1": 0.9611888315380764,
+  "n_multilabel": 100,
+  "stats": {
+    "disagreed": 98,
+    "repaired": 98,
+    "agreed": 2,
+    "single_cycles": 3
+  }
+}

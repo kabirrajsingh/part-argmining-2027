@@ -1,0 +1,1536 @@
+{
+  "scores": {
+    "run1": {
+      "set1": {
+        "binary_macro_f1": 1.0,
+        "binary_acc": 1.0,
+        "binary_f1_yes": 1.0,
+        "binary_f1_no": 1.0,
+        "n_binary": 1000,
+        "multilabel_exact": 1.0,
+        "multilabel_f1": 1.0,
+        "n_multilabel": 1000
+      },
+      "set2": {
+        "binary_macro_f1": 0.991489651416122,
+        "binary_acc": 0.996,
+        "binary_f1_yes": 0.9852941176470589,
+        "binary_f1_no": 0.9976851851851852,
+        "n_binary": 1000,
+        "multilabel_exact": 0.988,
+        "multilabel_f1": 0.9984093463731373,
+        "n_multilabel": 1000
+      },
+      "set3": {
+        "binary_macro_f1": 0.9007477006550652,
+        "binary_acc": 0.928,
+        "binary_f1_yes": 0.8487394957983192,
+        "binary_f1_no": 0.9527559055118111,
+        "n_binary": 1000,
+        "multilabel_exact": 0.829,
+        "multilabel_f1": 0.9449353396380608,
+        "n_multilabel": 1000
+      },
+      "all": {
+        "binary_macro_f1": 0.9662222222222222,
+        "binary_acc": 0.9746666666666667,
+        "binary_f1_yes": 0.9493333333333334,
+        "binary_f1_no": 0.983111111111111,
+        "n_binary": 3000,
+        "multilabel_exact": 0.939,
+        "multilabel_f1": 0.9811148953370639,
+        "n_multilabel": 3000
+      }
+    },
+    "run2": {
+      "set1": {
+        "binary_macro_f1": 1.0,
+        "binary_acc": 1.0,
+        "binary_f1_yes": 1.0,
+        "binary_f1_no": 1.0,
+        "n_binary": 1000,
+        "multilabel_exact": 1.0,
+        "multilabel_f1": 1.0,
+        "n_multilabel": 1000
+      },
+      "set2": {
+        "binary_macro_f1": 1.0,
+        "binary_acc": 1.0,
+        "binary_f1_yes": 1.0,
+        "binary_f1_no": 1.0,
+        "n_binary": 1000,
+        "multilabel_exact": 1.0,
+        "multilabel_f1": 1.0,
+        "n_multilabel": 1000
+      },
+      "set3": {
+        "binary_macro_f1": 1.0,
+        "binary_acc": 1.0,
+        "binary_f1_yes": 1.0,
+        "binary_f1_no": 1.0,
+        "n_binary": 1000,
+        "multilabel_exact": 1.0,
+        "multilabel_f1": 1.0,
+        "n_multilabel": 1000
+      },
+      "all": {
+        "binary_macro_f1": 1.0,
+        "binary_acc": 1.0,
+        "binary_f1_yes": 1.0,
+        "binary_f1_no": 1.0,
+        "n_binary": 3000,
+        "multilabel_exact": 1.0,
+        "multilabel_f1": 1.0,
+        "n_multilabel": 3000
+      }
+    },
+    "run3": {
+      "set1": {
+        "binary_macro_f1": 0.919783951442552,
+        "binary_acc": 0.925,
+        "binary_f1_yes": 0.8993288590604028,
+        "binary_f1_no": 0.9402390438247011,
+        "n_binary": 1000,
+        "multilabel_exact": 0.848,
+        "multilabel_f1": 0.9660251772253402,
+        "n_multilabel": 1000
+      },
+      "set2": {
+        "binary_macro_f1": 0.8157498669879658,
+        "binary_acc": 0.911,
+        "binary_f1_yes": 0.6832740213523132,
+        "binary_f1_no": 0.9482257126236184,
+        "n_binary": 1000,
+        "multilabel_exact": 0.54,
+        "multilabel_f1": 0.8925062821913475,
+        "n_multilabel": 1000
+      },
+      "set3": {
+        "binary_macro_f1": 0.6706192358366272,
+        "binary_acc": 0.744,
+        "binary_f1_yes": 0.5151515151515152,
+        "binary_f1_no": 0.8260869565217391,
+        "n_binary": 1000,
+        "multilabel_exact": 0.183,
+        "multilabel_f1": 0.7455940159839015,
+        "n_multilabel": 1000
+      },
+      "all": {
+        "binary_macro_f1": 0.8176313965787649,
+        "binary_acc": 0.86,
+        "binary_f1_yes": 0.7297297297297298,
+        "binary_f1_no": 0.9055330634278002,
+        "n_binary": 3000,
+        "multilabel_exact": 0.5236666666666666,
+        "multilabel_f1": 0.8680418251335288,
+        "n_multilabel": 3000
+      }
+    }
+  },
+  "profile": {
+    "train": {
+      "n": 3000,
+      "nodes_min": 5,
+      "nodes_med": 32.0,
+      "nodes_max": 73,
+      "nodes_mean": 32.2,
+      "edges_med": 31.0,
+      "depth_min": 1,
+      "depth_med": 13.0,
+      "depth_max": 49,
+      "binary_yes_pct": 37.5,
+      "topologies": {
+        "chain": 1499,
+        "tree": 1501
+      },
+      "pct_invert": 0.0,
+      "pct_trust": 0.0,
+      "pct_multi_pred": 0.0,
+      "pct_unseen_pred": 0.0,
+      "pct_random_pred": 0.0,
+      "pct_non_ascii": 0.0,
+      "pct_can_it": 0.0,
+      "pct_non_speakers": 51.1,
+      "unique_hdr_preds": 41
+    },
+    "set1": {
+      "n": 1000,
+      "nodes_min": 5,
+      "nodes_med": 32.0,
+      "nodes_max": 69,
+      "nodes_mean": 31.9,
+      "edges_med": 31.0,
+      "depth_min": 1,
+      "depth_med": 13.0,
+      "depth_max": 49,
+      "binary_yes_pct": 37.6,
+      "topologies": {
+        "tree": 499,
+        "chain": 501
+      },
+      "pct_invert": 0.0,
+      "pct_trust": 0.0,
+      "pct_multi_pred": 0.0,
+      "pct_unseen_pred": 0.0,
+      "pct_random_pred": 0.0,
+      "pct_non_ascii": 0.0,
+      "pct_can_it": 0.0,
+      "pct_non_speakers": 50.0,
+      "unique_hdr_preds": 41
+    },
+    "set2": {
+      "n": 1000,
+      "nodes_min": 1,
+      "nodes_med": 141.0,
+      "nodes_max": 314,
+      "nodes_mean": 142.1,
+      "edges_med": 140.0,
+      "depth_min": 0,
+      "depth_med": 27.0,
+      "depth_max": 250,
+      "binary_yes_pct": 13.6,
+      "topologies": {
+        "chain": 253,
+        "tree": 747
+      },
+      "pct_invert": 0.0,
+      "pct_trust": 0.0,
+      "pct_multi_pred": 0.0,
+      "pct_unseen_pred": 3.8,
+      "pct_random_pred": 0.0,
+      "pct_non_ascii": 98.2,
+      "pct_can_it": 100.0,
+      "pct_non_speakers": 48.5,
+      "unique_hdr_preds": 43
+    },
+    "set3": {
+      "n": 1000,
+      "nodes_min": 201,
+      "nodes_med": 266.0,
+      "nodes_max": 357,
+      "nodes_mean": 266.5,
+      "edges_med": 265.0,
+      "depth_min": 15,
+      "depth_med": 200.0,
+      "depth_max": 299,
+      "binary_yes_pct": 25.5,
+      "topologies": {
+        "chain": 505,
+        "tree": 495
+      },
+      "pct_invert": 20.0,
+      "pct_trust": 20.0,
+      "pct_multi_pred": 15.2,
+      "pct_unseen_pred": 24.7,
+      "pct_random_pred": 20.0,
+      "pct_non_ascii": 80.0,
+      "pct_can_it": 100.0,
+      "pct_non_speakers": 50.4,
+      "unique_hdr_preds": 93
+    }
+  },
+  "stratified": {
+    "run1": {
+      "set3_by_nodes": {
+        "201-250": {
+          "n": 358,
+          "bin_f1": 0.8991,
+          "ml_em": 0.8464,
+          "ml_f1": 0.9424
+        },
+        "251-300": {
+          "n": 483,
+          "bin_f1": 0.8993,
+          "ml_em": 0.8157,
+          "ml_f1": 0.9474
+        },
+        "301+": {
+          "n": 159,
+          "bin_f1": 0.9065,
+          "ml_em": 0.8302,
+          "ml_f1": 0.9432
+        }
+      },
+      "set3_by_depth": {
+        "<=20": {
+          "n": 15,
+          "bin_f1": 0.5,
+          "ml_em": 0.7333,
+          "ml_f1": 0.9969
+        },
+        "21-50": {
+          "n": 345,
+          "bin_f1": 0.5,
+          "ml_em": 0.8754,
+          "ml_f1": 0.9911
+        },
+        "51-100": {
+          "n": 135,
+          "bin_f1": 0.5,
+          "ml_em": 0.8815,
+          "ml_f1": 0.9904
+        },
+        "101+": {
+          "n": 505,
+          "bin_f1": 0.857,
+          "ml_em": 0.7861,
+          "ml_f1": 0.8997
+        }
+      },
+      "set3_by_shift": {
+        "has_trust": {
+          "False": {
+            "n": 800,
+            "bin_f1": 0.9428,
+            "bin_acc": 0.9575,
+            "ml_em": 0.9125,
+            "ml_f1": 0.9791
+          },
+          "True": {
+            "n": 200,
+            "bin_f1": 0.7085,
+            "bin_acc": 0.81,
+            "ml_em": 0.495,
+            "ml_f1": 0.8081
+          }
+        },
+        "has_invert": {
+          "False": {
+            "n": 800,
+            "bin_f1": 0.9049,
+            "bin_acc": 0.9313,
+            "ml_em": 0.8225,
+            "ml_f1": 0.9402
+          },
+          "True": {
+            "n": 200,
+            "bin_f1": 0.8843,
+            "bin_acc": 0.915,
+            "ml_em": 0.855,
+            "ml_f1": 0.9641
+          }
+        },
+        "has_multi_pred": {
+          "False": {
+            "n": 848,
+            "bin_f1": 0.8855,
+            "bin_acc": 0.9175,
+            "ml_em": 0.8042,
+            "ml_f1": 0.9361
+          },
+          "True": {
+            "n": 152,
+            "bin_f1": 0.9825,
+            "bin_acc": 0.9868,
+            "ml_em": 0.9671,
+            "ml_f1": 0.9944
+          }
+        },
+        "has_unseen_pred": {
+          "False": {
+            "n": 753,
+            "bin_f1": 0.9006,
+            "bin_acc": 0.927,
+            "ml_em": 0.8367,
+            "ml_f1": 0.9426
+          },
+          "True": {
+            "n": 247,
+            "bin_f1": 0.9012,
+            "bin_acc": 0.9312,
+            "ml_em": 0.8057,
+            "ml_f1": 0.9521
+          }
+        },
+        "has_random_pred": {
+          "False": {
+            "n": 800,
+            "bin_f1": 0.898,
+            "bin_acc": 0.9263,
+            "ml_em": 0.83,
+            "ml_f1": 0.9413
+          },
+          "True": {
+            "n": 200,
+            "bin_f1": 0.9115,
+            "bin_acc": 0.935,
+            "ml_em": 0.825,
+            "ml_f1": 0.9593
+          }
+        },
+        "has_non_ascii_name": {
+          "False": {
+            "n": 200,
+            "bin_f1": 0.9115,
+            "bin_acc": 0.935,
+            "ml_em": 0.825,
+            "ml_f1": 0.9593
+          },
+          "True": {
+            "n": 800,
+            "bin_f1": 0.898,
+            "bin_acc": 0.9263,
+            "ml_em": 0.83,
+            "ml_f1": 0.9413
+          }
+        }
+      },
+      "set2_by_nodes": {
+        "<=50": {
+          "n": 133,
+          "bin_f1": 1.0,
+          "ml_em": 1.0,
+          "ml_f1": 1.0
+        },
+        "51-150": {
+          "n": 401,
+          "bin_f1": 0.9944,
+          "ml_em": 0.9875,
+          "ml_f1": 0.9993
+        },
+        "151-250": {
+          "n": 399,
+          "bin_f1": 0.9886,
+          "ml_em": 0.985,
+          "ml_f1": 0.9968
+        },
+        "251+": {
+          "n": 67,
+          "bin_f1": 0.9663,
+          "ml_em": 0.9851,
+          "ml_f1": 0.9993
+        }
+      }
+    },
+    "run3": {
+      "set3_by_nodes": {
+        "201-250": {
+          "n": 358,
+          "bin_f1": 0.6984,
+          "ml_em": 0.1955,
+          "ml_f1": 0.74
+        },
+        "251-300": {
+          "n": 483,
+          "bin_f1": 0.6818,
+          "ml_em": 0.1863,
+          "ml_f1": 0.7542
+        },
+        "301+": {
+          "n": 159,
+          "bin_f1": 0.563,
+          "ml_em": 0.1447,
+          "ml_f1": 0.7321
+        }
+      },
+      "set3_by_depth": {
+        "<=20": {
+          "n": 15,
+          "bin_f1": 0.4828,
+          "ml_em": 0.0667,
+          "ml_f1": 0.804
+        },
+        "21-50": {
+          "n": 345,
+          "bin_f1": 0.4843,
+          "ml_em": 0.1855,
+          "ml_f1": 0.8309
+        },
+        "51-100": {
+          "n": 135,
+          "bin_f1": 0.4886,
+          "ml_em": 0.2148,
+          "ml_f1": 0.8344
+        },
+        "101+": {
+          "n": 505,
+          "bin_f1": 0.5485,
+          "ml_em": 0.1762,
+          "ml_f1": 0.6618
+        }
+      },
+      "set3_by_shift": {
+        "has_trust": {
+          "False": {
+            "n": 800,
+            "bin_f1": 0.6762,
+            "bin_acc": 0.75,
+            "ml_em": 0.1975,
+            "ml_f1": 0.7445
+          },
+          "True": {
+            "n": 200,
+            "bin_f1": 0.6489,
+            "bin_acc": 0.72,
+            "ml_em": 0.125,
+            "ml_f1": 0.7499
+          }
+        },
+        "has_invert": {
+          "False": {
+            "n": 800,
+            "bin_f1": 0.6681,
+            "bin_acc": 0.7388,
+            "ml_em": 0.1737,
+            "ml_f1": 0.7465
+          },
+          "True": {
+            "n": 200,
+            "bin_f1": 0.6802,
+            "bin_acc": 0.765,
+            "ml_em": 0.22,
+            "ml_f1": 0.7418
+          }
+        },
+        "has_multi_pred": {
+          "False": {
+            "n": 848,
+            "bin_f1": 0.6654,
+            "bin_acc": 0.7417,
+            "ml_em": 0.1816,
+            "ml_f1": 0.7474
+          },
+          "True": {
+            "n": 152,
+            "bin_f1": 0.6979,
+            "bin_acc": 0.7566,
+            "ml_em": 0.1908,
+            "ml_f1": 0.7357
+          }
+        },
+        "has_unseen_pred": {
+          "False": {
+            "n": 753,
+            "bin_f1": 0.6908,
+            "bin_acc": 0.7623,
+            "ml_em": 0.243,
+            "ml_f1": 0.7719
+          },
+          "True": {
+            "n": 247,
+            "bin_f1": 0.6111,
+            "bin_acc": 0.6883,
+            "ml_em": 0.0,
+            "ml_f1": 0.6653
+          }
+        },
+        "has_random_pred": {
+          "False": {
+            "n": 800,
+            "bin_f1": 0.6849,
+            "bin_acc": 0.7575,
+            "ml_em": 0.2288,
+            "ml_f1": 0.7645
+          },
+          "True": {
+            "n": 200,
+            "bin_f1": 0.6156,
+            "bin_acc": 0.69,
+            "ml_em": 0.0,
+            "ml_f1": 0.67
+          }
+        },
+        "has_non_ascii_name": {
+          "False": {
+            "n": 200,
+            "bin_f1": 0.6156,
+            "bin_acc": 0.69,
+            "ml_em": 0.0,
+            "ml_f1": 0.67
+          },
+          "True": {
+            "n": 800,
+            "bin_f1": 0.6849,
+            "bin_acc": 0.7575,
+            "ml_em": 0.2288,
+            "ml_f1": 0.7645
+          }
+        }
+      },
+      "set2_by_nodes": {
+        "<=50": {
+          "n": 133,
+          "bin_f1": 0.8325,
+          "ml_em": 0.6015,
+          "ml_f1": 0.9028
+        },
+        "51-150": {
+          "n": 401,
+          "bin_f1": 0.8203,
+          "ml_em": 0.5411,
+          "ml_f1": 0.8928
+        },
+        "151-250": {
+          "n": 399,
+          "bin_f1": 0.7971,
+          "ml_em": 0.5338,
+          "ml_f1": 0.8881
+        },
+        "251+": {
+          "n": 67,
+          "bin_f1": 0.8316,
+          "ml_em": 0.4478,
+          "ml_f1": 0.8967
+        }
+      }
+    }
+  },
+  "run1_errors": {
+    "set2": {
+      "n_bin_err": 4,
+      "n_ml_err": 12,
+      "primary_tag_counts": {
+        "name_spelling_drift": 7,
+        "edge_error_parity_cascade": 4,
+        "missed_believable_fn": 1
+      },
+      "all_tag_counts": {
+        "name_spelling_drift": 7,
+        "edge_error_parity_cascade": 7,
+        "spurious_believable_fp": 2,
+        "missed_believable_fn": 1,
+        "local_edge_flip_1to2": 1
+      },
+      "shift_combo_counts": {
+        "nonascii": 12
+      },
+      "sample_errors": [
+        {
+          "id": "part-test2-0008",
+          "feat_flags": "nonascii",
+          "n_nodes": 156,
+          "hdr_preds": [
+            "a phony"
+          ],
+          "n_fn": 2,
+          "n_fp": 2,
+          "sym_diff": 4,
+          "adj_sym_edges": 2,
+          "oov_fp": [
+            "joe"
+          ],
+          "spelling_pairs": [
+            [
+              "joe",
+              "jo\u00eble",
+              0.75
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift",
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [
+            "jo\u00eble",
+            "ritienne"
+          ],
+          "fp_sample": [
+            "joe",
+            "wen-zhen"
+          ]
+        },
+        {
+          "id": "part-test2-0101",
+          "feat_flags": "nonascii",
+          "n_nodes": 178,
+          "hdr_preds": [
+            "unbelievable"
+          ],
+          "n_fn": 55,
+          "n_fp": 56,
+          "sym_diff": 111,
+          "adj_sym_edges": 109,
+          "oov_fp": [
+            "sivasubramanian"
+          ],
+          "spelling_pairs": [
+            [
+              "sivasubramanian",
+              "sivasubramaniam",
+              0.93
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift",
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [
+            "albertha",
+            "almke",
+            "angonita",
+            "aschraf",
+            "diljan"
+          ],
+          "fp_sample": [
+            "aiva",
+            "alvera",
+            "anssi",
+            "an\u0111elko",
+            "azriel"
+          ]
+        },
+        {
+          "id": "part-test2-0159",
+          "feat_flags": "nonascii",
+          "n_nodes": 61,
+          "hdr_preds": [
+            "a fraudster"
+          ],
+          "n_fn": 1,
+          "n_fp": 2,
+          "sym_diff": 3,
+          "adj_sym_edges": 1,
+          "oov_fp": [
+            "sivasubramanian"
+          ],
+          "spelling_pairs": [
+            [
+              "sivasubramanian",
+              "sivasubramaniam",
+              0.93
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [
+            "haideh"
+          ],
+          "fp_sample": [
+            "sivasubramanian",
+            "theophilus"
+          ]
+        },
+        {
+          "id": "part-test2-0256",
+          "feat_flags": "nonascii",
+          "n_nodes": 131,
+          "hdr_preds": [
+            "a swindler"
+          ],
+          "n_fn": 0,
+          "n_fp": 1,
+          "sym_diff": 1,
+          "adj_sym_edges": 0,
+          "oov_fp": [
+            "philippe"
+          ],
+          "spelling_pairs": [
+            [
+              "philippe",
+              "phillippe",
+              0.94
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift",
+            "spurious_believable_fp"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [],
+          "fp_sample": [
+            "philippe"
+          ]
+        },
+        {
+          "id": "part-test2-0303",
+          "feat_flags": "nonascii",
+          "n_nodes": 237,
+          "hdr_preds": [
+            "unreliable"
+          ],
+          "n_fn": 2,
+          "n_fp": 3,
+          "sym_diff": 5,
+          "adj_sym_edges": 4,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "l\u00e9onne",
+            "snorri"
+          ],
+          "fp_sample": [
+            "amil",
+            "burakcan",
+            "el\u017ebieta"
+          ]
+        },
+        {
+          "id": "part-test2-0323",
+          "feat_flags": "nonascii",
+          "n_nodes": 136,
+          "hdr_preds": [
+            "a quisling"
+          ],
+          "n_fn": 8,
+          "n_fp": 8,
+          "sym_diff": 16,
+          "adj_sym_edges": 15,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "bindu",
+            "greer",
+            "hatem",
+            "nazeli",
+            "vanju"
+          ],
+          "fp_sample": [
+            "adeltraud",
+            "adrio",
+            "androniki",
+            "celestin",
+            "fietje"
+          ]
+        },
+        {
+          "id": "part-test2-0451",
+          "feat_flags": "nonascii",
+          "n_nodes": 145,
+          "hdr_preds": [
+            "a traitor"
+          ],
+          "n_fn": 1,
+          "n_fp": 0,
+          "sym_diff": 1,
+          "adj_sym_edges": 0,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "missed_believable_fn"
+          ],
+          "primary_tag": "missed_believable_fn",
+          "fn_sample": [
+            "floren\u0163a"
+          ],
+          "fp_sample": []
+        },
+        {
+          "id": "part-test2-0590",
+          "feat_flags": "nonascii",
+          "n_nodes": 187,
+          "hdr_preds": [
+            "a fake"
+          ],
+          "n_fn": 0,
+          "n_fp": 1,
+          "sym_diff": 1,
+          "adj_sym_edges": 0,
+          "oov_fp": [
+            "sivasubramanian"
+          ],
+          "spelling_pairs": [
+            [
+              "sivasubramanian",
+              "sivasubramaniam",
+              0.93
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift",
+            "spurious_believable_fp"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [],
+          "fp_sample": [
+            "sivasubramanian"
+          ]
+        },
+        {
+          "id": "part-test2-0705",
+          "feat_flags": "nonascii",
+          "n_nodes": 223,
+          "hdr_preds": [
+            "deceitful"
+          ],
+          "n_fn": 1,
+          "n_fp": 1,
+          "sym_diff": 2,
+          "adj_sym_edges": 0,
+          "oov_fp": [
+            "odbj\u00f6rg"
+          ],
+          "spelling_pairs": [
+            [
+              "odbj\u00f6rg",
+              "oddbj\u00f6rg",
+              0.93
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift",
+            "local_edge_flip_1to2"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [
+            "oddbj\u00f6rg"
+          ],
+          "fp_sample": [
+            "odbj\u00f6rg"
+          ]
+        },
+        {
+          "id": "part-test2-0710",
+          "feat_flags": "nonascii",
+          "n_nodes": 155,
+          "hdr_preds": [
+            "a trickster"
+          ],
+          "n_fn": 46,
+          "n_fp": 47,
+          "sym_diff": 93,
+          "adj_sym_edges": 91,
+          "oov_fp": [
+            "sivasubramanian"
+          ],
+          "spelling_pairs": [
+            [
+              "sivasubramanian",
+              "sivasubramaniam",
+              0.93
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift",
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [
+            "abdul-salam",
+            "aitana",
+            "akrivi",
+            "alex\u00eda",
+            "araz"
+          ],
+          "fp_sample": [
+            "adonis",
+            "agapia",
+            "alexandar",
+            "arendje",
+            "ary"
+          ]
+        },
+        {
+          "id": "part-test2-0834",
+          "feat_flags": "nonascii",
+          "n_nodes": 268,
+          "hdr_preds": [
+            "an impostor"
+          ],
+          "n_fn": 7,
+          "n_fp": 7,
+          "sym_diff": 14,
+          "adj_sym_edges": 13,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "alemanno",
+            "assun\u00e7\u00e3o",
+            "egomar",
+            "mari\u00e1n",
+            "so-jung"
+          ],
+          "fp_sample": [
+            "ben-fu",
+            "ilhama",
+            "jing-fa",
+            "jo\u00eble",
+            "lizbeth"
+          ]
+        },
+        {
+          "id": "part-test2-0923",
+          "feat_flags": "nonascii",
+          "n_nodes": 95,
+          "hdr_preds": [
+            "not trustworthy"
+          ],
+          "n_fn": 5,
+          "n_fp": 9,
+          "sym_diff": 14,
+          "adj_sym_edges": 9,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "aar\u00f3n",
+            "feikje",
+            "oliva",
+            "ondine",
+            "\u00e1frica"
+          ],
+          "fp_sample": [
+            "akaki",
+            "eileen",
+            "enbal",
+            "priscilla",
+            "steinberg"
+          ]
+        }
+      ]
+    },
+    "set3": {
+      "n_bin_err": 72,
+      "n_ml_err": 171,
+      "primary_tag_counts": {
+        "edge_error_parity_cascade": 121,
+        "missed_believable_fn": 5,
+        "spurious_believable_fp": 3,
+        "name_spelling_drift": 7,
+        "local_edge_flip_1to2": 5,
+        "mixed_extraction_error": 30
+      },
+      "all_tag_counts": {
+        "edge_error_parity_cascade": 125,
+        "missed_believable_fn": 5,
+        "spurious_believable_fp": 3,
+        "name_spelling_drift": 7,
+        "local_edge_flip_1to2": 8,
+        "mixed_extraction_error": 30
+      },
+      "shift_combo_counts": {
+        "inv+nonascii": 29,
+        "nonascii": 6,
+        "rand": 35,
+        "trust+nonascii": 101
+      },
+      "sample_errors": [
+        {
+          "id": "part-test3-0004",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 227,
+          "hdr_preds": [
+            "a fabulist"
+          ],
+          "n_fn": 30,
+          "n_fp": 30,
+          "sym_diff": 60,
+          "adj_sym_edges": 59,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "andreiana",
+            "annekee",
+            "aranita",
+            "arkadiy",
+            "avgoustinos"
+          ],
+          "fp_sample": [
+            "ang\u00e9lico",
+            "armen",
+            "balabek",
+            "chan-wook",
+            "da-xing"
+          ]
+        },
+        {
+          "id": "part-test3-0006",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 248,
+          "hdr_preds": [
+            "dishonest"
+          ],
+          "n_fn": 71,
+          "n_fp": 71,
+          "sym_diff": 142,
+          "adj_sym_edges": 141,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "ai-xiao",
+            "ainis",
+            "amour",
+            "aniella",
+            "antoanella"
+          ],
+          "fp_sample": [
+            "abdul-razzak",
+            "ai-zhi",
+            "almagul",
+            "arb\u00ebresh\u00eb",
+            "arlinde"
+          ]
+        },
+        {
+          "id": "part-test3-0008",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 216,
+          "hdr_preds": [
+            "a snake-oil salesman"
+          ],
+          "n_fn": 67,
+          "n_fp": 67,
+          "sym_diff": 134,
+          "adj_sym_edges": 133,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "abder-rahim",
+            "alesja",
+            "amant",
+            "azemine",
+            "bang-hao"
+          ],
+          "fp_sample": [
+            "agnar",
+            "albana",
+            "alfonsas",
+            "anniek",
+            "antsje"
+          ]
+        },
+        {
+          "id": "part-test3-0013",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 212,
+          "hdr_preds": [
+            "a faker"
+          ],
+          "n_fn": 78,
+          "n_fp": 79,
+          "sym_diff": 157,
+          "adj_sym_edges": 156,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "ai-xue",
+            "alb\u00edna",
+            "arkan",
+            "arsaluis",
+            "bror"
+          ],
+          "fp_sample": [
+            "afsaneh",
+            "ajaz",
+            "aleid",
+            "amrita",
+            "ana\u00efs"
+          ]
+        },
+        {
+          "id": "part-test3-0020",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 219,
+          "hdr_preds": [
+            "a deceiver"
+          ],
+          "n_fn": 21,
+          "n_fp": 21,
+          "sym_diff": 42,
+          "adj_sym_edges": 41,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "alessio",
+            "alexane",
+            "blandino",
+            "erv\u012bns",
+            "han-xiang"
+          ],
+          "fp_sample": [
+            "aya",
+            "beckie",
+            "drenusha",
+            "fa-jun",
+            "gonnie"
+          ]
+        },
+        {
+          "id": "part-test3-0023",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 222,
+          "hdr_preds": [
+            "an impostor"
+          ],
+          "n_fn": 20,
+          "n_fp": 21,
+          "sym_diff": 41,
+          "adj_sym_edges": 40,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "armantine",
+            "bi-qin",
+            "darry",
+            "diethilde",
+            "dorjan"
+          ],
+          "fp_sample": [
+            "achilleas",
+            "allal",
+            "annabeth",
+            "beyazit",
+            "cheng-bao"
+          ]
+        },
+        {
+          "id": "part-test3-0027",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 258,
+          "hdr_preds": [
+            "mendacious"
+          ],
+          "n_fn": 82,
+          "n_fp": 83,
+          "sym_diff": 165,
+          "adj_sym_edges": 164,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "ad\u00edlia",
+            "alis",
+            "am\u00e2ndio",
+            "anastasiia",
+            "angelle"
+          ],
+          "fp_sample": [
+            "ajkune",
+            "anders",
+            "andris",
+            "annja",
+            "ansel"
+          ]
+        },
+        {
+          "id": "part-test3-0030",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 241,
+          "hdr_preds": [
+            "a traitor"
+          ],
+          "n_fn": 1,
+          "n_fp": 0,
+          "sym_diff": 1,
+          "adj_sym_edges": 0,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "missed_believable_fn"
+          ],
+          "primary_tag": "missed_believable_fn",
+          "fn_sample": [
+            "todorina"
+          ],
+          "fp_sample": []
+        },
+        {
+          "id": "part-test3-0039",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 263,
+          "hdr_preds": [
+            "a fabulist"
+          ],
+          "n_fn": 22,
+          "n_fp": 23,
+          "sym_diff": 45,
+          "adj_sym_edges": 44,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "ardi",
+            "arminia",
+            "aurelija",
+            "bjarnh\u00e9\u00f0inn",
+            "cloyd"
+          ],
+          "fp_sample": [
+            "arnolf",
+            "claudy",
+            "c\u00e9l\u00e9nie",
+            "emriye",
+            "gui-he"
+          ]
+        },
+        {
+          "id": "part-test3-0052",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 297,
+          "hdr_preds": [
+            "a traitor"
+          ],
+          "n_fn": 35,
+          "n_fp": 35,
+          "sym_diff": 70,
+          "adj_sym_edges": 69,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "adham",
+            "apostolos",
+            "audrey",
+            "binak",
+            "carolina"
+          ],
+          "fp_sample": [
+            "argjend",
+            "arlinda",
+            "b\u00fclb\u00fcl",
+            "earl",
+            "etelca"
+          ]
+        },
+        {
+          "id": "part-test3-0053",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 277,
+          "hdr_preds": [
+            "a charlatan"
+          ],
+          "n_fn": 0,
+          "n_fp": 1,
+          "sym_diff": 1,
+          "adj_sym_edges": 0,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "spurious_believable_fp"
+          ],
+          "primary_tag": "spurious_believable_fp",
+          "fn_sample": [],
+          "fp_sample": [
+            "cupertina"
+          ]
+        },
+        {
+          "id": "part-test3-0057",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 256,
+          "hdr_preds": [
+            "an impostor"
+          ],
+          "n_fn": 67,
+          "n_fp": 68,
+          "sym_diff": 135,
+          "adj_sym_edges": 134,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "amale",
+            "america",
+            "amerigo",
+            "annalee",
+            "annmarie"
+          ],
+          "fp_sample": [
+            "alister",
+            "almtrud",
+            "ana-bel\u00e9n",
+            "anandaraja",
+            "annedoris"
+          ]
+        },
+        {
+          "id": "part-test3-0058",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 257,
+          "hdr_preds": [
+            "a swindler"
+          ],
+          "n_fn": 41,
+          "n_fp": 41,
+          "sym_diff": 82,
+          "adj_sym_edges": 81,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "asle",
+            "bao-ping",
+            "bleddyn",
+            "cate",
+            "chun-ping"
+          ],
+          "fp_sample": [
+            "arenijus",
+            "bern\u00f3dus",
+            "christfriede",
+            "csenge",
+            "edelfriede"
+          ]
+        },
+        {
+          "id": "part-test3-0074",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 307,
+          "hdr_preds": [
+            "a turncoat"
+          ],
+          "n_fn": 22,
+          "n_fp": 22,
+          "sym_diff": 44,
+          "adj_sym_edges": 43,
+          "oov_fp": [],
+          "spelling_pairs": [],
+          "tags": [
+            "edge_error_parity_cascade"
+          ],
+          "primary_tag": "edge_error_parity_cascade",
+          "fn_sample": [
+            "aive",
+            "alfonsina",
+            "brynger\u00f0ur",
+            "da-he",
+            "de-an"
+          ],
+          "fp_sample": [
+            "ailert",
+            "aslaug",
+            "bao-ling",
+            "bryn",
+            "daiki"
+          ]
+        },
+        {
+          "id": "part-test3-0079",
+          "feat_flags": "inv+nonascii",
+          "n_nodes": 310,
+          "hdr_preds": [
+            "deceiving"
+          ],
+          "n_fn": 1,
+          "n_fp": 1,
+          "sym_diff": 2,
+          "adj_sym_edges": 0,
+          "oov_fp": [
+            "vilbergurur"
+          ],
+          "spelling_pairs": [
+            [
+              "vilbergurur",
+              "vilbergur",
+              0.9
+            ]
+          ],
+          "tags": [
+            "name_spelling_drift",
+            "local_edge_flip_1to2"
+          ],
+          "primary_tag": "name_spelling_drift",
+          "fn_sample": [
+            "vilbergur"
+          ],
+          "fp_sample": [
+            "vilbergurur"
+          ]
+        }
+      ]
+    }
+  },
+  "set3_partitions": {
+    "non_ascii": {
+      "n": 240,
+      "r1_ml_em": 1.0,
+      "r1_bin_acc": 0.9958,
+      "r3_ml_em": 0.3542
+    },
+    "random_pred": {
+      "n": 200,
+      "r1_ml_em": 0.825,
+      "r1_bin_acc": 0.935,
+      "r3_ml_em": 0.0
+    },
+    "invert+non_ascii": {
+      "n": 194,
+      "r1_ml_em": 0.8763,
+      "r1_bin_acc": 0.9227,
+      "r3_ml_em": 0.2268
+    },
+    "trust+non_ascii": {
+      "n": 194,
+      "r1_ml_em": 0.5103,
+      "r1_bin_acc": 0.8093,
+      "r3_ml_em": 0.1289
+    },
+    "multi_pred+non_ascii": {
+      "n": 125,
+      "r1_ml_em": 0.968,
+      "r1_bin_acc": 0.984,
+      "r3_ml_em": 0.232
+    },
+    "multi_pred+unseen_pred+non_ascii": {
+      "n": 27,
+      "r1_ml_em": 0.963,
+      "r1_bin_acc": 1.0,
+      "r3_ml_em": 0.0
+    },
+    "unseen_pred+non_ascii": {
+      "n": 8,
+      "r1_ml_em": 0.875,
+      "r1_bin_acc": 0.875,
+      "r3_ml_em": 0.0
+    },
+    "invert+unseen_pred+non_ascii": {
+      "n": 6,
+      "r1_ml_em": 0.1667,
+      "r1_bin_acc": 0.6667,
+      "r3_ml_em": 0.0
+    },
+    "trust+unseen_pred+non_ascii": {
+      "n": 6,
+      "r1_ml_em": 0.0,
+      "r1_bin_acc": 0.8333,
+      "r3_ml_em": 0.0
+    }
+  }
+}

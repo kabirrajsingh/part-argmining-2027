@@ -1,0 +1,11 @@
+{
+  "binary_macro_f1": 0.36305732484076436,
+  "binary_acc": 0.57,
+  "binary_f1_yes": 0.0,
+  "binary_f1_no": 0.7261146496815287,
+  "n_binary": 100,
+  "multilabel_exact": 0.0,
+  "multilabel_f1": 0.020615018315018316,
+  "n_multilabel": 100,
+  "stats": {}
+}

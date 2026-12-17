@@ -1,0 +1,13 @@
+{
+  "binary_macro_f1": 0.5934959349593496,
+  "binary_acc": 0.76,
+  "binary_f1_yes": 0.33333333333333326,
+  "binary_f1_no": 0.8536585365853658,
+  "n_binary": 100,
+  "multilabel_exact": 0.0,
+  "multilabel_f1": 0.27168854825371996,
+  "n_multilabel": 100,
+  "stats": {
+    "mode": "e2e"
+  }
+}
